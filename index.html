@@ -575,8 +575,9 @@
 
   fetch("data.json", { cache: "no-store" })
     .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
+    .then(function(d){ window.__pickleRendered = true; render(d); })
     .catch(function(){
+      if (window.__pickleRendered) return;
       document.getElementById("loadError").removeAttribute("hidden");
       document.getElementById("stamp").textContent = "데이터 없음";
     });
