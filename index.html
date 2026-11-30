@@ -70,8 +70,8 @@
   .hero{display:grid;grid-template-columns:1fr;gap:14px}
   @media(min-width:820px){ .hero{grid-template-columns:1.05fr .95fr;gap:16px} }
 
-  .idcard{position:relative;overflow:hidden;padding:20px 20px 18px;border-radius:22px;border:1px solid var(--pink-line);background:linear-gradient(160deg,#fff 40%,var(--pink-soft));box-shadow:var(--shadow)}
-  .idcard .who{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--pink-ink);letter-spacing:.02em}
+  .idcard{position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:44px 20px 22px;border-radius:22px;border:1px solid var(--pink-line);background:linear-gradient(160deg,#fff 40%,var(--pink-soft));box-shadow:var(--shadow)}
+  .idcard .who{position:absolute;top:18px;left:20px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--pink-ink);letter-spacing:.02em}
   .idcard .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(47,158,106,.14)}
   .idcard .stage{display:flex;justify-content:center;padding:6px 0 2px}
   .idcard .stage svg{width:190px;height:auto;max-width:62%}
@@ -165,7 +165,7 @@
   .titem .ttl{font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
   .titem .note{font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.5}
   .titem.done .ttl{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
-  .titem.done .ttl::after{content:" 완료";font-size:10.5px;color:var(--green);text-decoration:none;display:inline-block;margin-left:4px;font-weight:800}
+  .titem.done .ttl::after{content:"✓";font-size:11px;color:var(--green);text-decoration:none;display:inline-block;margin-left:5px;font-weight:800}
   .kind{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:6px;padding:3px 7px;margin-top:1px;white-space:nowrap}
   .k-contest{background:#f1f4ff;color:#4b63b8}
   .k-coupon{background:var(--pink-soft);color:var(--pink-ink)}
@@ -350,7 +350,8 @@
   }
   function dateLabel(s){
     var d = parseDate(s);
-    return (d.getMonth() + 1) + "/" + d.getDate() + " (" + WEEK[d.getDay()] + ")";
+    var p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return p(d.getMonth() + 1) + "/" + p(d.getDate()) + " (" + WEEK[d.getDay()] + ")";
   }
   function stampText(iso){
     var d = new Date(iso);
@@ -370,7 +371,7 @@
     var foot = document.getElementById("charFoot");
     foot.innerHTML = "";
     foot.appendChild(el("span", "chip", "상태 " + d.office.character.mood));
-    foot.appendChild(el("span", "chip", "가동 " + d.routines.filter(function(r){ return r.state === "on"; }).length + "개 작업실"));
+    foot.appendChild(el("span", "chip", "가동 " + d.routines.filter(function(r){ return r.state === "on"; }).length + " · 대기 " + d.routines.filter(function(r){ return r.state !== "on"; }).length + "개"));
 
     var sg = document.getElementById("statGrid");
     sg.innerHTML = "";
