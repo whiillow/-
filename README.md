@@ -3,8 +3,16 @@
 돌아가는 정기 루틴과 발표·마감 일정을 한 화면에서 보는 정적 대시보드입니다.
 빌드 도구 없이 `index.html` + `data.json` 두 파일로 동작하고, GitHub Pages로 바로 열립니다.
 
-- 주소: https://whiillow.github.io/pickle-office/
+- 주소: https://whiillow.github.io/-/
 - 화면: 비서실 데스크(작업실 상태) · 루틴 현황 · D-Day 타임라인
+- 배포: GitHub Pages가 `gh-pages` 브랜치를 바라봅니다. `main`을 고친 뒤 아래처럼 한 번 더 올리면 반영됩니다.
+
+```sh
+git push origin main
+git push origin main:gh-pages
+```
+
+(저장소 Settings → Pages에서 Source를 `main` / `(root)`로 바꾸면 두 번째 줄은 필요 없어집니다.)
 
 ## 구성
 
