@@ -63,7 +63,8 @@
   .section-head{display:flex;align-items:baseline;gap:10px;margin:34px 2px 14px}
   .section-head:first-child{margin-top:0}
   .section-head h2{font-size:16px;font-weight:800;letter-spacing:-.02em}
-  .section-head .hint{font-size:12.5px;color:var(--ink-3);margin-left:auto}
+  .section-head .hint{font-size:12.5px;color:var(--ink-3);margin-left:auto;text-align:right}
+  @media(max-width:620px){ .section-head .hint{display:none} }
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(23,23,27,.02)}
 
   /* ---------- desk hero ---------- */
@@ -159,14 +160,19 @@
   .dbadge.past{color:var(--ink-3);background:#fafafb}
   .dcol .ddate{font-size:10.5px;color:var(--ink-3);margin-top:6px;line-height:1.45}
   .titems{display:grid;gap:7px;padding-top:1px}
-  .titem{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:#fff;border:1px solid var(--line)}
-  .titem .time{font-size:11.5px;font-weight:700;color:var(--ink-3);min-width:38px;padding-top:1px}
-  .titem .body{flex:1;min-width:0}
+  .titem{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 11px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+  .titem .time{grid-area:time;font-size:11.5px;font-weight:700;color:var(--ink-3);padding-top:1px}
+  .titem .body{grid-area:body;min-width:0}
   .titem .ttl{font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
   .titem .note{font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.5}
+  .titem .kind{grid-area:kind}
+  @media(max-width:560px){
+    .titem{grid-template-columns:52px minmax(0,1fr);grid-template-areas:"time body" "kind body";gap:7px 10px}
+    .titem .kind{justify-self:start;margin-top:2px}
+  }
   .titem.done .ttl{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
   .titem.done .ttl::after{content:"✓";font-size:11px;color:var(--green);text-decoration:none;display:inline-block;margin-left:5px;font-weight:800}
-  .kind{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:6px;padding:3px 7px;margin-top:1px;white-space:nowrap}
+  .kind{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:6px;padding:3px 7px;margin-top:1px;white-space:nowrap;height:fit-content;justify-self:end}
   .k-contest{background:#f1f4ff;color:#4b63b8}
   .k-coupon{background:var(--pink-soft);color:var(--pink-ink)}
   .k-trial{background:#f0faf4;color:#227d54}
