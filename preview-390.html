@@ -13,6 +13,7 @@
   var y = Number(q.get("y") || 0);
   var f = document.getElementById("f");
   f.src = "index.html?b=" + Date.now() + "#hours";
-  f.addEventListener("load", function(){ this.contentWindow.scrollTo(0, y); });
+  function go(){ try { f.contentWindow.scrollTo(0, y); } catch(e){} }
+  f.addEventListener("load", function(){ go(); setTimeout(go, 700); setTimeout(go, 1400); setTimeout(go, 2200); });
 </script>
 </body></html>
