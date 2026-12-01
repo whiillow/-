@@ -221,6 +221,13 @@
   .hrow .bar i{display:block;height:100%;border-radius:99px}
   .hrow.top .nm{color:var(--ink);font-weight:800}
   .hrow.top .tm{color:var(--ink)}
+  @media(min-width:780px){
+    .hrow{grid-template-columns:26px minmax(0,260px) minmax(0,1fr) 88px;grid-template-areas:"rk nm bar tm";align-items:center;gap:4px 16px;padding:11px 0}
+    .hrow .rk{padding-top:0}
+    .hrow .rk.medal{font-size:15px}
+    .hrow .nm{font-size:13px}
+    .hrow .bar{margin-top:0}
+  }
   .hours-note{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-3);line-height:1.7}
   .hours-note b{color:var(--ink-2);font-weight:700}
 
