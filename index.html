@@ -19,6 +19,8 @@
     --ink:#17171b; --ink-2:#54585e; --ink-3:#9aa0a6;
     --bg:#fcfcfd; --card:#ffffff; --line:#ededf0; --line-2:#e2e2e6;
     --green:#2f9e6a; --amber:#c98a1a; --blue:#5b7bd5;
+    --gold-1:#FFF9EA; --gold-2:#FFE7B0; --gold-line:#F0DCA9; --gold-ink:#8A6410;
+    --sky-1:#F6FAFF; --sky-2:#E2EDFA; --sky-line:#D6E3F4; --sky-ink:#33517A;
     --r:18px; --r-sm:12px;
     --shadow:0 1px 2px rgba(23,23,27,.04), 0 14px 34px rgba(23,23,27,.05);
     --font:"Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",sans-serif;
@@ -180,6 +182,47 @@
   .k-movie{background:#f7f0ff;color:#7a4bb8}
   .k-notice{background:#f6f6f8;color:#5b6066}
 
+  /* ---------- hours (일한 시간 순위) ---------- */
+  .hours-top{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:820px){ .hours-top{grid-template-columns:1fr 1fr;gap:16px} }
+  .trophy{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 18px 20px;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .trophy.mvp{background:linear-gradient(170deg,var(--gold-1),var(--gold-2) 90%);border:1px solid var(--gold-line)}
+  .trophy.slow{background:linear-gradient(170deg,var(--sky-1),var(--sky-2) 90%);border:1px solid var(--sky-line)}
+  .trophy .badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92)}
+  .trophy.mvp .badge{color:var(--gold-ink)}
+  .trophy.slow .badge{color:var(--sky-ink)}
+  .trophy .fig{width:110px;margin:10px 0 0;line-height:0}
+  .trophy.slow .fig{width:92px;margin-top:14px}
+  .trophy .fig svg{width:100%;height:auto}
+  .trophy .nm{font-size:13px;font-weight:800;letter-spacing:-.01em;margin-top:8px}
+  .trophy.mvp .nm{color:#7A5908}
+  .trophy.slow .nm{color:var(--sky-ink)}
+  .trophy .big{font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1.12;margin-top:5px;font-variant-numeric:tabular-nums}
+  @media(min-width:820px){ .trophy .big{font-size:34px} }
+  .trophy.mvp .big{color:#4A3506}
+  .trophy.slow .big{color:#1F3A5E}
+  .trophy .cap{font-size:11.5px;font-weight:600;margin-top:7px;opacity:.72}
+  .trophy.mvp .cap{color:#6A4E0C}
+  .trophy.slow .cap{color:var(--sky-ink)}
+
+  .hours-list{margin-top:14px;padding:17px 17px 15px;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+  .hours-list h3{font-size:14.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+  .hours-list .sub{font-size:11.5px;color:var(--ink-3);margin-top:4px}
+  .hours-rows{margin-top:10px}
+  .hrow{display:grid;grid-template-columns:20px minmax(0,1fr) auto;grid-template-areas:"rk nm tm" "rk bar bar";gap:4px 9px;padding:10px 0;border-top:1px dashed var(--line)}
+  .hrow:first-child{border-top:0}
+  .hrow .rk{grid-area:rk;font-size:11px;font-weight:800;color:var(--ink-3);text-align:center;padding-top:2px;font-variant-numeric:tabular-nums}
+  .hrow .rk.medal{font-size:13.5px;line-height:1.2}
+  .hrow .nm{grid-area:nm;font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hrow .tm{grid-area:tm;font-size:11.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;line-height:1.25}
+  .hrow .tm small{display:block;font-size:10px;font-weight:700;color:var(--ink-3);margin-top:2px;letter-spacing:0}
+  .hrow .bar{grid-area:bar;height:8px;border-radius:99px;background:#F3F3F6;overflow:hidden;margin-top:2px}
+  .hrow .bar i{display:block;height:100%;border-radius:99px}
+  .hrow.top .nm{color:var(--ink);font-weight:800}
+  .hrow.top .tm{color:var(--ink)}
+  .hours-note{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-3);line-height:1.7}
+  .hours-note b{color:var(--ink-2);font-weight:700}
+
   /* ---------- footer ---------- */
   footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);line-height:1.75}
   footer b{color:var(--ink-2);font-weight:700}
@@ -205,6 +248,7 @@
     <nav class="tabs" role="tablist" aria-label="비서실 화면">
       <button class="tab" role="tab" id="tab-desk" data-tab="desk" aria-selected="true" aria-controls="panel-desk">비서실 데스크</button>
       <button class="tab" role="tab" id="tab-routines" data-tab="routines" aria-selected="false" aria-controls="panel-routines">루틴 현황</button>
+      <button class="tab" role="tab" id="tab-hours" data-tab="hours" aria-selected="false" aria-controls="panel-hours">일한 시간</button>
       <button class="tab" role="tab" id="tab-timeline" data-tab="timeline" aria-selected="false" aria-controls="panel-timeline">D-Day 타임라인</button>
     </nav>
   </div>
@@ -293,6 +337,21 @@
         <summary><span>보관 중인 루틴 펼쳐 보기</span><span class="cnt" id="pausedCnt"></span><span class="arw">▾</span></summary>
         <div class="plist" id="pausedList"></div>
       </details>
+    </section>
+
+    <!-- ============ 일한 시간 ============ -->
+    <section id="panel-hours" role="tabpanel" aria-labelledby="tab-hours" hidden>
+      <div class="section-head">
+        <h2>일한 시간 순위</h2>
+        <span class="hint" id="hoursHint"></span>
+      </div>
+      <div class="hours-top" id="hoursTop"></div>
+      <div class="hours-list">
+        <h3><span aria-hidden="true">⏱️</span><span id="hoursTitle">일한 시간 순위</span></h3>
+        <p class="sub" id="hoursSub"></p>
+        <div class="hours-rows" id="hoursRows"></div>
+        <p class="hours-note" id="hoursNote"></p>
+      </div>
     </section>
 
     <!-- ============ 타임라인 ============ -->
@@ -474,6 +533,98 @@
     document.getElementById("pausedCnt").textContent = d.paused.length + "개";
   }
 
+  /* ---------- hours ---------- */
+  var RANK_COLORS = ["#FF7E5F","#4E9BE8","#4CBE72","#F0B23C","#8E6BD6","#3FB6AE","#E2799C","#7C93B8"];
+  var MEDALS = { 1: "🥇", 2: "🥈", 3: "🥉" };
+
+  /* ㅊ 캐릭터 — 색만 바꿔 두 카드에 다시 쓴다 */
+  function buddy(gid, c1, c2, c3, crown){
+    return '<svg viewBox="0 0 220 190" role="img" aria-hidden="true">' +
+      '<defs><radialGradient id="' + gid + '" cx="46%" cy="30%" r="78%">' +
+      '<stop offset="0" stop-color="' + c1 + '"/><stop offset="55%" stop-color="' + c2 + '"/>' +
+      '<stop offset="100%" stop-color="' + c3 + '"/></radialGradient></defs>' +
+      (crown ? '<path d="M86 30l10-16 14 12 14-12 10 16z" fill="#F0B23C" stroke="#D89A22" stroke-width="2.5" stroke-linejoin="round"/>' : '') +
+      '<ellipse cx="110" cy="174" rx="54" ry="8" fill="#000" opacity=".07"/>' +
+      '<path d="M110 30c35 0 63 26 63 60v29c0 31-28 49-63 49s-63-18-63-49V90c0-34 28-60 63-60z" fill="url(#' + gid + ')"/>' +
+      '<path d="M110 34c-4 0-7 .3-11 1 24 6 42 27 42 55v26c0 17-8 31-21 39 19-3 37-17 37-41V90c0-31-21-56-47-56z" fill="#fff" opacity=".26"/>' +
+      '<ellipse cx="89" cy="96" rx="5" ry="6.2" fill="#3d3033"/>' +
+      '<ellipse cx="131" cy="96" rx="5" ry="6.2" fill="#3d3033"/>' +
+      '<circle cx="90.5" cy="94" r="1.6" fill="#fff" opacity=".9"/>' +
+      '<circle cx="132.5" cy="94" r="1.6" fill="#fff" opacity=".9"/>' +
+      '<ellipse cx="73" cy="109" rx="7.5" ry="4.4" fill="#FF8FA3" opacity=".45"/>' +
+      '<ellipse cx="147" cy="109" rx="7.5" ry="4.4" fill="#FF8FA3" opacity=".45"/>' +
+      '<path d="M104 109c3.4 3.8 9.8 3.8 13 0" stroke="#3d3033" stroke-width="2.5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M86 136c6 4.6 13 6.8 24 6.8s18-2.2 24-6.8c-4 11-13 17.5-24 17.5s-20-6.5-24-17.5z" fill="#fff" opacity=".9"/>' +
+      '</svg>';
+  }
+
+  function renderHours(d){
+    var h = d.hours;
+    var host = document.getElementById("hoursTop");
+    if (!h || !h.items || !h.items.length) {
+      host.innerHTML = '<div class="card" style="padding:18px;font-size:13px;color:var(--ink-3)">아직 집계된 실행 기록이 없어요.</div>';
+      return;
+    }
+    var p = h.period || {};
+    var fromLbl = p.from ? p.from.slice(5, 7).replace(/^0/, "") + "월 " + p.from.slice(8).replace(/^0/, "") + "일" : "";
+    var toLbl = p.to ? p.to.slice(5, 7).replace(/^0/, "") + "월 " + p.to.slice(8).replace(/^0/, "") + "일" : "";
+    var range = fromLbl && toLbl ? fromLbl + "부터 " + toLbl + "까지" : "";
+
+    document.getElementById("hoursHint").textContent = range + " · " + h.runs_total + "회 실행";
+    document.getElementById("hoursSub").textContent = "실행 기록에서 잰 실제 소요 시간 · " + h.runs_total + "회 · 합계 " +
+      Math.floor(h.seconds_total / 3600) + "시간 " + Math.round((h.seconds_total % 3600) / 60) + "분";
+    document.getElementById("hoursNote").innerHTML =
+      '<b>집계 방법</b> — 실행 기록의 시작·종료 시각과 작업 로그의 소요 시간만 더했습니다. ' +
+      '추정치는 없습니다. 이름·연락처·지역·금액은 담지 않습니다.';
+
+    host.innerHTML = "";
+
+    if (h.mvp) {
+      var card = el("div", "trophy mvp");
+      card.appendChild(el("span", "badge", "👑 이번 기간 MVP"));
+      var f1 = el("div", "fig");
+      f1.innerHTML = buddy("gMvp", "#FFDCE3", "#FFC3CE", "#FFAFBC", true);
+      card.appendChild(f1);
+      card.appendChild(el("div", "nm", h.mvp.room + " · " + h.mvp.label));
+      card.appendChild(el("div", "big", h.mvp.text));
+      card.appendChild(el("div", "cap", range + " 누적 · " + h.mvp.runs + "회 실행"));
+      host.appendChild(card);
+    }
+    if (h.slowest) {
+      var c2 = el("div", "trophy slow");
+      c2.appendChild(el("span", "badge", "🐢 일 제일 적게 한 루틴"));
+      var f2 = el("div", "fig");
+      f2.innerHTML = buddy("gSlow", "#E9EFF8", "#D3DFEF", "#C2D2E7", false);
+      c2.appendChild(f2);
+      c2.appendChild(el("div", "nm", h.slowest.room + " · " + h.slowest.label));
+      c2.appendChild(el("div", "big", h.slowest.text));
+      c2.appendChild(el("div", "cap", "가동 중인 루틴 중 · " + h.slowest.runs + "회 실행"));
+      host.appendChild(c2);
+    }
+
+    var rows = document.getElementById("hoursRows");
+    rows.innerHTML = "";
+    var max = h.items[0].seconds || 1;
+    h.items.forEach(function(x){
+      var row = el("div", "hrow" + (x.rank <= 3 ? " top" : ""));
+      var rk = el("div", "rk" + (MEDALS[x.rank] ? " medal" : ""), MEDALS[x.rank] || String(x.rank));
+      row.appendChild(rk);
+      row.appendChild(el("div", "nm", x.label));
+      var tm = el("div", "tm", x.text);
+      tm.appendChild(el("small", null, x.runs + "회"));
+      row.appendChild(tm);
+      var bar = el("div", "bar");
+      var fill = el("i");
+      fill.style.width = Math.max(2, Math.round(x.seconds / max * 100)) + "%";
+      fill.style.background = RANK_COLORS[(x.rank - 1) % RANK_COLORS.length];
+      bar.appendChild(fill);
+      row.appendChild(bar);
+      row.title = x.room + " · " + x.label + " · " + x.text + " / " + x.runs + "회";
+      rows.appendChild(row);
+    });
+    document.getElementById("hoursTitle").textContent = (p.from ? Number(p.from.slice(5, 7)) + "월" : "") + " 일한 시간 순위";
+  }
+
   /* ---------- timeline ---------- */
   function renderFilters(d){
     var box = document.getElementById("kindFilters");
@@ -544,7 +695,7 @@
   }
 
   /* ---------- tabs ---------- */
-  var TABS = ["desk", "routines", "timeline"];
+  var TABS = ["desk", "routines", "hours", "timeline"];
   function showTab(name){
     if (TABS.indexOf(name) < 0) name = "desk";
     TABS.forEach(function(t){
@@ -567,6 +718,7 @@
     document.getElementById("loadError").setAttribute("hidden", "");
     renderDesk(d);
     renderRoutines(d);
+    renderHours(d);
     renderFilters(d);
     renderTimeline(d);
     var initial = (location.hash || "").replace("#", "");

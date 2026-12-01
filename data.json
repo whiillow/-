@@ -191,5 +191,37 @@
     { "date": "2026-12-24", "title": "인식도 조사 추첨 발표 · ETF 이벤트 발표", "kind": "contest", "note": "개별 문자 안내" },
     { "date": "2026-12-24", "title": "인스타 댓글 이벤트 당첨 안내", "kind": "contest", "note": "개별 연락 · 커피 기프티콘" },
     { "date": "2026-12-28", "title": "ETF 이벤트 발표", "kind": "contest", "note": "홈페이지·블로그 게시" }
-  ]
+  ],
+  "hours": {
+    "generated_at": "2026-12-01T09:04:19+09:00",
+    "source": "handoffs/*/meta.json (created_at→finished_at) + scheduled-actions/*/runs/*/log.md (Worked for)",
+    "period": { "from": "2026-11-08", "to": "2026-12-01", "days": 23 },
+    "runs_total": 395,
+    "seconds_total": 400638,
+    "mvp": {"rank": 1, "room": "공모·설문실", "label": "공모전·설문 자동 응모", "seconds": 112369, "text": "31시간 12분", "runs": 71, "share": 28.0},
+    "slowest": {"rank": 18, "room": "총무실", "label": "포인트·소멸 점검·수집", "seconds": 1748, "text": "29분", "runs": 8, "share": 0.4},
+    "items": [
+      { "rank": 1, "room": "공모·설문실", "label": "공모전·설문 자동 응모", "seconds": 112369, "text": "31시간 12분", "runs": 71, "share": 28.0 },
+      { "rank": 2, "room": "콘텐츠실", "label": "럭스랩 포스팅 초안", "seconds": 76371, "text": "21시간 12분", "runs": 53, "share": 19.1 },
+      { "rank": 3, "room": "콘텐츠실", "label": "럭스랩 영문판·레이아웃 손질", "seconds": 38832, "text": "10시간 47분", "runs": 25, "share": 9.7 },
+      { "rank": 4, "room": "콘텐츠실", "label": "이코봇 표지·카드뉴스 제작", "seconds": 30205, "text": "8시간 23분", "runs": 33, "share": 7.5 },
+      { "rank": 5, "room": "체험단실", "label": "체험단 자동 응모·후기 관리", "seconds": 22521, "text": "6시간 15분", "runs": 30, "share": 5.6 },
+      { "rank": 6, "room": "콘텐츠실", "label": "스펙랩 포스팅 초안", "seconds": 20931, "text": "5시간 48분", "runs": 61, "share": 5.2 },
+      { "rank": 7, "room": "콘텐츠실", "label": "블로그 포스팅·성과 보고", "seconds": 17744, "text": "4시간 55분", "runs": 18, "share": 4.4 },
+      { "rank": 8, "room": "출석실", "label": "매일 출석 체크·포인트 적립", "seconds": 14516, "text": "4시간 1분", "runs": 25, "share": 3.6 },
+      { "rank": 9, "room": "비서실", "label": "비서실 현황판 제작·배포", "seconds": 10756, "text": "2시간 59분", "runs": 2, "share": 2.7 },
+      { "rank": 10, "room": "콘텐츠실", "label": "티스토리 발행·수정", "seconds": 10259, "text": "2시간 50분", "runs": 9, "share": 2.6 },
+      { "rank": 11, "room": "쿠폰·예매실", "label": "문화·공연 예약 쿠폰 도전", "seconds": 9615, "text": "2시간 40분", "runs": 14, "share": 2.4 },
+      { "rank": 12, "room": "콘텐츠실", "label": "숏폼·SNS 콘텐츠 제작", "seconds": 9554, "text": "2시간 39분", "runs": 9, "share": 2.4 },
+      { "rank": 13, "room": "쿠폰·예매실", "label": "예약·숙소 할인 쿠폰 도전", "seconds": 7054, "text": "1시간 57분", "runs": 15, "share": 1.8 },
+      { "rank": 14, "room": "공모·설문실", "label": "방송 사연·이벤트 접수", "seconds": 6032, "text": "1시간 40분", "runs": 4, "share": 1.5 },
+      { "rank": 15, "room": "총무실", "label": "메일·소스 브리핑 정리", "seconds": 5900, "text": "1시간 38분", "runs": 4, "share": 1.5 },
+      { "rank": 16, "room": "비서실", "label": "연결 계정·자료 첫 점검", "seconds": 2213, "text": "36분", "runs": 7, "share": 0.6 },
+      { "rank": 17, "room": "비서실", "label": "기타 잔업무 처리", "seconds": 1934, "text": "32분", "runs": 3, "share": 0.5 },
+      { "rank": 18, "room": "총무실", "label": "포인트·소멸 점검·수집", "seconds": 1748, "text": "29분", "runs": 8, "share": 0.4 },
+      { "rank": 19, "room": "비서실", "label": "리서치·형식 분석", "seconds": 990, "text": "16분", "runs": 1, "share": 0.2 },
+      { "rank": 20, "room": "매장실", "label": "매장 실무·보고서 작성", "seconds": 844, "text": "14분", "runs": 1, "share": 0.2 },
+      { "rank": 21, "room": "콘텐츠실", "label": "동네 카페 게시글 초안", "seconds": 250, "text": "4분", "runs": 2, "share": 0.1 }
+    ]
+  }
 }
