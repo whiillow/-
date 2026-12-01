@@ -55,6 +55,7 @@
   .tabs{display:flex;gap:4px;margin-top:13px;overflow-x:auto;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
   .tab{position:relative;flex:0 0 auto;padding:11px 4px;margin-right:16px;font-size:14px;font-weight:700;color:var(--ink-3);letter-spacing:-.01em;white-space:nowrap;transition:.15s}
+  @media(max-width:440px){ .tab{font-size:13px;margin-right:11px} }
   .tab:hover{color:var(--ink-2)}
   .tab[aria-selected="true"]{color:var(--ink)}
   .tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2.5px;border-radius:3px;background:var(--pink)}
@@ -543,7 +544,8 @@
       '<defs><radialGradient id="' + gid + '" cx="46%" cy="30%" r="78%">' +
       '<stop offset="0" stop-color="' + c1 + '"/><stop offset="55%" stop-color="' + c2 + '"/>' +
       '<stop offset="100%" stop-color="' + c3 + '"/></radialGradient></defs>' +
-      (crown ? '<path d="M86 30l10-16 14 12 14-12 10 16z" fill="#F0B23C" stroke="#D89A22" stroke-width="2.5" stroke-linejoin="round"/>' : '') +
+      (crown ? '<path d="M80 31 86 15 99 25 110 11 121 25 134 15 140 31z" fill="#F5C043" stroke="#D89A22" stroke-width="2.4" stroke-linejoin="round"/>' +
+               '<circle cx="110" cy="22" r="2.6" fill="#FFF3D2"/><circle cx="93" cy="26" r="2.1" fill="#FFF3D2"/><circle cx="127" cy="26" r="2.1" fill="#FFF3D2"/>' : '') +
       '<ellipse cx="110" cy="174" rx="54" ry="8" fill="#000" opacity=".07"/>' +
       '<path d="M110 30c35 0 63 26 63 60v29c0 31-28 49-63 49s-63-18-63-49V90c0-34 28-60 63-60z" fill="url(#' + gid + ')"/>' +
       '<path d="M110 34c-4 0-7 .3-11 1 24 6 42 27 42 55v26c0 17-8 31-21 39 19-3 37-17 37-41V90c0-31-21-56-47-56z" fill="#fff" opacity=".26"/>' +
