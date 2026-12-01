@@ -7,11 +7,12 @@
 </style>
 </head>
 <body>
-<iframe id="f" src="index.html#hours"></iframe>
+<iframe id="f"></iframe>
 <script>
-  var y = Number(new URLSearchParams(location.search).get("y") || 0);
-  document.getElementById("f").addEventListener("load", function(){
-    this.contentWindow.scrollTo(0, y);
-  });
+  var q = new URLSearchParams(location.search);
+  var y = Number(q.get("y") || 0);
+  var f = document.getElementById("f");
+  f.src = "index.html?b=" + Date.now() + "#hours";
+  f.addEventListener("load", function(){ this.contentWindow.scrollTo(0, y); });
 </script>
 </body></html>
