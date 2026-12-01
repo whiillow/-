@@ -542,6 +542,11 @@
   }
 
   /* ---------- hours ---------- */
+  var ROOM_COLORS = {
+    "공모·설문실": "#FF7E5F", "콘텐츠실": "#4E9BE8", "체험단실": "#4CBE72",
+    "쿠폰·예매실": "#F0B23C", "총무실": "#8E6BD6", "비서실": "#3FB6AE",
+    "출석실": "#E2799C", "매장실": "#7C93B8"
+  };
   var RANK_COLORS = ["#FF7E5F","#4E9BE8","#4CBE72","#F0B23C","#8E6BD6","#3FB6AE","#E2799C","#7C93B8"];
   var MEDALS = { 1: "🥇", 2: "🥈", 3: "🥉" };
 
@@ -630,7 +635,7 @@
       var bar = el("div", "bar");
       var fill = el("i");
       fill.style.width = Math.max(2, Math.round(x.seconds / max * 100)) + "%";
-      fill.style.background = RANK_COLORS[(x.rank - 1) % RANK_COLORS.length];
+      fill.style.background = ROOM_COLORS[x.room] || RANK_COLORS[(x.rank - 1) % RANK_COLORS.length];
       bar.appendChild(fill);
       row.appendChild(bar);
       row.title = x.room + " · " + x.label + " · " + x.text + " / " + x.runs + "회";
